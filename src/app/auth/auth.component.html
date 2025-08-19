@@ -1,12 +1,26 @@
 <div class="auth-container">
   <div class="auth-form">
-    <h2 class="auth-title">Регистрация</h2>
+    <h2>{{ isLoginMode ? 'Вход' : 'Регистрация' }}</h2>
+    
     <div class="form-group">
       <input [(ngModel)]="email" placeholder="Email" class="form-input">
     </div>
+    
     <div class="form-group">
       <input [(ngModel)]="password" type="password" placeholder="Пароль" class="form-input">
     </div>
-    <button (click)="register()" class="auth-button">Зарегистрироваться</button>
+    
+    <button (click)="onSubmit()" class="auth-button">
+      {{ isLoginMode ? 'Войти' : 'Зарегистрироваться' }}
+    </button>
+    
+    <div class="auth-toggle">
+      <span>
+        {{ isLoginMode ? 'Нет аккаунта?' : 'Уже есть аккаунт?' }}
+      </span>
+      <button (click)="toggleMode()" class="auth-link">
+        {{ isLoginMode ? 'Зарегистрироваться' : 'Войти' }}
+      </button>
+    </div>
   </div>
 </div>
