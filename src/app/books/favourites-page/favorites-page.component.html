@@ -1,0 +1,36 @@
+<app-navbar></app-navbar>
+
+<div class="status-filters">
+  <button (click)="changeFilter('want-to-read')">Хочу прочитать</button>
+  <button (click)="changeFilter('reading')">В процессе</button>
+  <button (click)="changeFilter('completed')">Прочитано</button>
+</div>
+<div class="favorites-list">
+  <div *ngFor="let book of filteredBooks()" class="book-card" [class.editing]="editingBookId === book.id">
+    <div class="book-info">
+      <span class="title">{{ book.title }}</span> — 
+      <span class="author">{{ book.author }}</span>
+
+      <button *ngIf="editingBookId !== (book.id || '')" class="edit-btn" (click)="startEditing(book.id)">✏️</button>
+    </div>
+
+    <div *ngIf="editingBookId === book.id" class="edit-panel">
+      <select [(ngModel)]="book.status" (ngModelChange)="changeStatus(book, $event)">
+        <option value="want-to-read">Хочу прочитать</option>
+        <option value="reading">В процессе</option>
+        <option value="completed">Прочитано</option>
+      </select>
+
+      <select *ngIf="book.status === 'completed'" [(ngModel)]="book.rating" (ngModelChange)="rateBook(book, $event)">
+        <option [value]="1">1</option>
+        <option [value]="2">2</option>
+        <option [value]="3">3</option>
+        <option [value]="4">4</option>
+        <option [value]="5">5</option>
+      </select>
+
+      <button class="close-btn" (click)="stopEditing()">✖️</button>
+      <button class="remove-btn" (click)="removeFromFavorites(book)">Удалить</button>
+    </div>
+  </div>
+</div>

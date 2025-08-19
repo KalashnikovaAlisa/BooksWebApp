@@ -1,83 +1,155 @@
 .auth-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5e6d3 0%, #e8d5b7 100%);
   padding: 20px;
-  box-sizing: border-box;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid #2c1810;
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 12px 35px rgba(44, 24, 16, 0.3);
+  text-align: center;
+}
+
+.auth-card h2 {
+  color: #2c1810;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 .auth-form {
-  width: 100%;
-  max-width: 400px;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  background-color: #ffffff;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Увеличил расстояние между полями */
+  align-items: center; 
 }
 
-.auth-title {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: #333;
+/* Увеличенные поля ввода в 1.5 раза */
+.auth-form input {
+  padding: 18px 20px; /* Было ~12px, увеличил в 1.5 раза */
+  font-size: 18px; /* Увеличил шрифт */
+  border: 2px solid #d4a76a;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
 }
 
-.form-group {
-  margin-bottom: 1rem;
-  width: 100%;
-}
-
-.form-input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-  box-sizing: border-box;
-}
-
-.auth-button {
-  width: 100%;
-  padding: 0.75rem;
-  background-color: #4285f4;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.auth-button:hover {
-  background-color: #3367d6;
-}
-
-.auth-toggle {
-  text-align: center;
-  margin-top: 1rem;
-  color: #666;
-}
-
-.auth-link {
-  background: none;
-  border: none;
-  color: #3498db;
-  cursor: pointer;
-  padding: 0 0.3rem;
-  font-size: inherit;
-}
-
-.auth-link:hover {
-  text-decoration: underline;
-}
-
-.auth-link:focus {
+.auth-form input:focus {
+  border-color: #ffd700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
   outline: none;
 }
 
-@media (max-width: 480px) {
-  .auth-form {
-    padding: 1.5rem;
+/* Уменьшенная кнопка в 2 раза */
+.auth-form button {
+  background: linear-gradient(145deg, #ffd700, #ffed4e);
+  color: #000000;
+  border: 2px solid #2c1810;
+  padding: 10px 20px; /* Уменьшил в 2 раза (было 15px) */
+  font-size: 16px; /* Уменьшил шрифт */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  height: 45px; /* Контролируемая высота */
+}
+
+.auth-form button:hover {
+  background: linear-gradient(145deg, #ffed4e, #ffd700);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(44, 24, 16, 0.2);
+}
+
+.auth-toggle {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #ffd700;
+  align-items: center; 
+}
+
+.auth-toggle p {
+  color: #6c757d;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.auth-toggle button {
+  background: linear-gradient(145deg, #ffd700, #ffed4e);
+  color: #000000;
+  border: 2px solid #2c1810;
+  padding: 8px 16px; /* Уменьшенная кнопка переключения */
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+   align-items: center; 
+}
+
+.auth-toggle button:hover {
+  background: linear-gradient(145deg, #ffed4e, #ffd700);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(44, 24, 16, 0.2);
+}
+
+.error-message {
+  background: linear-gradient(145deg, #dc3545, #c82333);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border: 2px solid #2c1810;
+  font-size: 16px;
+}
+
+.success-message {
+  background: linear-gradient(145deg, #28a745, #20c997);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border: 2px solid #2c1810;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 30px 20px;
+    margin: 0 15px;
+  }
+  
+  .auth-card h2 {
+    font-size: 2.2rem;
+  }
+  
+  .auth-form input {
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+  
+  .auth-form button {
+    padding: 9px 18px;
+    font-size: 15px;
+    height: 40px;
+  }
+  
+  .auth-toggle button {
+    padding: 7px 14px;
+    font-size: 13px;
   }
 }

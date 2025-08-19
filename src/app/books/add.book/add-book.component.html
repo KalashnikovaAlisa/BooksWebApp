@@ -1,0 +1,16 @@
+<app-navbar></app-navbar>
+
+<h2> Добавить книгу</h2>
+
+<form (ngSubmit)="addBook()" #bookForm="ngForm">
+  <label>Название:</label>
+  <input type="text" [(ngModel)]="book.title" name="title" required />
+
+  <label>Автор:</label>
+  <input type="text" [(ngModel)]="book.author" name="author" required />
+
+  <label>Жанр:</label>
+  <input type="text" [(ngModel)]="book.genre" name="genre" required />
+
+  <button type="submit">Добавить</button>
+</form>

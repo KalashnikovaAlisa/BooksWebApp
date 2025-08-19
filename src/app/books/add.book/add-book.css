@@ -1,0 +1,98 @@
+form {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  max-width: none;
+}
+
+form > div {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 14px;
+  text-align: left;
+}
+
+input[type="text"] {
+  width: 200px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 2px solid #bdc3c7;
+  border-radius: 8px;
+  background: white;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus {
+  border-color: #ffd700;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+  outline: none;
+}
+
+button[type="submit"] {
+  background: linear-gradient(145deg, #ffd700, #ffed4e);
+  color: #000000;
+  border: 2px solid #2c1810;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 23px; 
+  height: 40px;
+  white-space: nowrap;
+}
+button[type="submit"] {
+  position: relative;
+  bottom: 12px; 
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(145deg, #ffed4e, #ffd700);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 24, 16, 0.2);
+}
+
+@media (max-width: 768px) {
+  form {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  
+  form > div {
+    width: 100%;
+  }
+  
+  input[type="text"] {
+    width: 100%;
+  }
+  
+  button[type="submit"] {
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+  background-color: rgba(231, 76, 60, 0.05);
+}
+
+input.ng-valid.ng-touched {
+  border-color: #27ae60;
+}
