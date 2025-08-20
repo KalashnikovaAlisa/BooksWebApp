@@ -16,15 +16,12 @@ cache:
 variables:
   NODE_VERSION: "18.17.0"
 
-before_script:
-  - npm ci --cache .npm --prefer-offline
-
 install_dependencies:
   stage: install
   script:
     - node --version
     - npm --version
-    - npm ci
+    - npm ci --cache .npm --prefer-offline
   artifacts:
     paths:
       - node_modules/
@@ -38,17 +35,17 @@ lint:
     - install_dependencies
   only:
     - merge_requests
-    - future
+    - main
 
 unit_tests:
   stage: test
   script:
-    - npm test -- --watch=false --browsers=ChromeHeadlessCI
+    - npm run test:ci
   dependencies:
     - install_dependencies
   only:
     - merge_requests
-    - future
+    - main
 
 build_production:
   stage: build
@@ -59,15 +56,16 @@ build_production:
       - dist/
     expire_in: 1 week
   only:
-    - future
+    - main
 
 deploy_to_pages:
   stage: deploy
   script:
-    - mkdir public
-    - cp -r dist/book-diary-angular/browser/* public
+    - mkdir -p public
+    - cp -r dist/course-work/browser/* public/
+    - cp public/index.html public/404.html  
   artifacts:
     paths:
       - public
   only:
-    - future
+    - main
