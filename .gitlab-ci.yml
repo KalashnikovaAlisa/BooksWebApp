@@ -25,10 +25,6 @@ install_dependencies:
     paths:
       - node_modules/
     expire_in: 1 hour
-  
-  only:
-    - main
-    - merge_requests
 
 lint:
   stage: lint
@@ -36,9 +32,6 @@ lint:
     - npm run lint
   dependencies:
     - install_dependencies
-  only:
-    - main
-    - merge_requests
 
 unit_tests:
   stage: test
@@ -49,9 +42,6 @@ unit_tests:
     - npm run test:ci
   dependencies:
     - install_dependencies
-  only:
-    - main
-    - merge_requests
 
 build_production:
   stage: build
@@ -61,8 +51,6 @@ build_production:
     paths:
       - dist/
     expire_in: 1 week
-  only:
-    - main
 
 deploy_to_pages:
   stage: deploy
@@ -73,5 +61,3 @@ deploy_to_pages:
   artifacts:
     paths:
       - public
-  only:
-    - main
