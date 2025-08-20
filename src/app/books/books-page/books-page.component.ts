@@ -1,11 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { BehaviorSubject, combineLatest, map, debounceTime, distinctUntilChanged, Observable, switchMap, of, from } from 'rxjs';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { BehaviorSubject, combineLatest, map, debounceTime, distinctUntilChanged, Observable } from 'rxjs';
 import { BookService } from '../../services/book.service';
 import { Book, UserBookStatus } from '../../models/book.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavbarComponent } from '../../navbar/navbar.component'; 
-import { collection, getDocs, query, where } from 'firebase/firestore';
 
 @Component({
   selector: 'app-books-page',
@@ -22,7 +21,9 @@ export class BooksPageComponent implements OnInit, OnDestroy {
   filteredBooks$: Observable<Book[]>;
   userBookStatuses: { [bookId: string]: UserBookStatus } = {};
   
-  constructor(private bookService: BookService) {
+  private bookService = inject(BookService);
+
+  constructor() {
     this.books$ = this.bookService.getAllBooks();
     
     this.filteredBooks$ = combineLatest([
@@ -50,7 +51,7 @@ export class BooksPageComponent implements OnInit, OnDestroy {
             this.userBookStatuses[fav.id] = {
               bookId: fav.id,
               userId: '', 
-              status: fav.status as any || 'want-to-read',
+              status: (fav.status as UserBookStatus["status"]) || 'want-to-read',
               rating: fav.rating
             };
           }

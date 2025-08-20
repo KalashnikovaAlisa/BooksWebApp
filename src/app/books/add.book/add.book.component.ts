@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -20,7 +20,8 @@ export class AddBookComponent {
     genre: ''
   };
 
-  constructor(private bookService: BookService, private router: Router) {}
+  private bookService = inject(BookService);
+  private router = inject(Router);
 
   async addBook() {
     if (!this.book.title || !this.book.author || !this.book.genre) {

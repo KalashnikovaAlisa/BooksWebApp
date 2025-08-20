@@ -1,9 +1,11 @@
 // auth.component.ts
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from '@angular/fire/auth';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { BookService } from '../services/book.service';
+import { FirebaseError } from '@angular/fire/app';
 
 @Component({
   selector: 'app-auth',
@@ -16,19 +18,29 @@ export class AuthComponent {
   email = '';
   password = '';
   isLoginMode = true;
+  private auth = inject(Auth);
 
-  constructor(private auth: Auth, private router: Router) {}
+  private router = inject(Router);
+  private bookService = inject(BookService);
 
   onSubmit() {
-    this.isLoginMode ? this.login() : this.register();
+    if (this.isLoginMode) {
+      this.login();
+    } else {
+      this.register();
+    }
   }
 
   async login() {
     try {
       await signInWithEmailAndPassword(this.auth, this.email, this.password);
       this.router.navigate(['/books']);
-    } catch (error: any) {
-      alert(this.getErrorMessage(error));
+    } catch (error: unknown) {
+      if (error instanceof FirebaseError) {
+        alert(this.getErrorMessage(error));
+      } else {
+        alert('Неизвестная ошибка');
+      }
     }
   }
 
@@ -36,8 +48,12 @@ export class AuthComponent {
     try {
       await createUserWithEmailAndPassword(this.auth, this.email, this.password);
       this.router.navigate(['/books']);
-    } catch (error: any) {
-      alert(this.getErrorMessage(error));
+    } catch (error: unknown) {
+      if (error instanceof FirebaseError) {
+        alert(this.getErrorMessage(error));
+      } else {
+        alert('Неизвестная ошибка');
+      }
     }
   }
 
@@ -45,7 +61,7 @@ export class AuthComponent {
     this.isLoginMode = !this.isLoginMode;
   }
 
-  private getErrorMessage(error: any): string {
+  private getErrorMessage(error: FirebaseError): string {
     switch (error.code) {
       case 'auth/email-already-in-use': return 'Этот email уже зарегистрирован';
       case 'auth/invalid-email': return 'Неверный формат email';
