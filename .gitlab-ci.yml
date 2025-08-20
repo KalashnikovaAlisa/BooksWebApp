@@ -26,6 +26,10 @@ install_dependencies:
     paths:
       - node_modules/
     expire_in: 1 hour
+  # Убрать ограничения only или добавить нужные ветки
+  only:
+    - main
+    - merge_requests
 
 lint:
   stage: lint
@@ -34,8 +38,8 @@ lint:
   dependencies:
     - install_dependencies
   only:
-    - merge_requests
     - main
+    - merge_requests
 
 unit_tests:
   stage: test
@@ -44,8 +48,8 @@ unit_tests:
   dependencies:
     - install_dependencies
   only:
-    - merge_requests
     - main
+    - merge_requests
 
 build_production:
   stage: build
@@ -63,7 +67,7 @@ deploy_to_pages:
   script:
     - mkdir -p public
     - cp -r dist/course-work/browser/* public/
-    - cp public/index.html public/404.html  
+    - cp public/index.html public/404.html
   artifacts:
     paths:
       - public
