@@ -10,7 +10,6 @@ stages:
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
-    - node_modules/
     - .npm/
 
 variables:
@@ -26,7 +25,7 @@ install_dependencies:
     paths:
       - node_modules/
     expire_in: 1 hour
-  # Убрать ограничения only или добавить нужные ветки
+  
   only:
     - main
     - merge_requests
@@ -43,7 +42,10 @@ lint:
 
 unit_tests:
   stage: test
+  image: node:18.17.0-bullseye
   script:
+    - apt-get update && apt-get install -y chromium
+    - export CHROME_BIN=/usr/bin/chromium
     - npm run test:ci
   dependencies:
     - install_dependencies
@@ -66,7 +68,7 @@ deploy_to_pages:
   stage: deploy
   script:
     - mkdir -p public
-    - cp -r dist/course-work/browser/* public/
+    - cp -r dist/course-work/* public/
     - cp public/index.html public/404.html
   artifacts:
     paths:
