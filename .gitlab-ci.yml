@@ -57,7 +57,8 @@ build_production:
 deploy_to_pages:
   stage: deploy
   script:
-    - cp -r dist/course-work/* .
+    - mkdir -p public
+    - cp -r dist/course-work/browser/* public/
     - cp src/index.html 404.html
   artifacts:
     paths:
