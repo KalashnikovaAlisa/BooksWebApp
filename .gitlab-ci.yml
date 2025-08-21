@@ -63,3 +63,4 @@ deploy_to_pages:
   artifacts:
     paths:
       - public
+  pages: true   
