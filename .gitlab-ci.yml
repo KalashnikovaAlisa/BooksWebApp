@@ -38,10 +38,11 @@ lint:
 unit_tests:
   stage: test
   script:
-    - apt-get update && apt-get install -y chromium
-    - export CHROME_BIN=/usr/bin/chromium
-    - node -v          
-    - npm --version    
+    - apt-get update && apt-get install -y chromium || apt-get install -y chromium-browser
+    - which chromium || which chromium-browser
+    - export CHROME_BIN=$(which chromium || which chromium-browser)
+    - node -v
+    - npm --version
     - npm run test:ci
   dependencies:
     - install_dependencies
