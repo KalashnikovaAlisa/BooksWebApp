@@ -9,8 +9,15 @@ module.exports = function (config) {
       require('karma-jasmine-html-reporter'),
       require('@angular-devkit/build-angular/plugins/karma')
     ],
-    
-    browsers: ['ChromeHeadless'], 
+
+    customLaunchers: {
+      ChromeHeadlessNoSandbox: {
+        base: 'ChromeHeadless',
+        flags: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
+      }
+    },
+
+    browsers: ['ChromeHeadlessNoSandbox'], 
     
     client: {
       jasmine: {
