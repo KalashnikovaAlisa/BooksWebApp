@@ -64,6 +64,5 @@ deploy_to_pages:
   artifacts:
     paths:
       - .pages
-  pages: 
-    - .pages
+  pages: true
  
