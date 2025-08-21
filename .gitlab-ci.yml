@@ -57,13 +57,20 @@ build_production:
 deploy_to_pages:
   stage: deploy
   script:
-    - mkdir -p .pages
-    - cp -r dist/course-work/* .pages/
-    - cp dist/course-work/index.html .pages/index.html
-    - cp dist/course-work/index.html .pages/404.html
+    - mkdir -p public
+    - cp -r dist/course-work/* public/
+    - cp src/index.html public/404.html
+    - cp -r dist/course-work/* .
+    - cp src/index.html 404.html
   artifacts:
     paths:
-      - .pages
-  pages:
-    stage: deploy
-    script: []
+      - public
+  pages: true   
+      - index.html
+      - 404.html
+      - main.js
+      - polyfills.js
+      - assets/
+  pages: true
+
+
