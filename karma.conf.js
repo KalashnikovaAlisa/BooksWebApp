@@ -10,7 +10,7 @@ module.exports = function (config) {
       require('@angular-devkit/build-angular/plugins/karma')
     ],
     
-    browsers: ['ChromeHeadless'], 
+    browsers: ['ChromeHeadlessCI'], 
     
     customLaunchers: {
       ChromeHeadlessCI: {
