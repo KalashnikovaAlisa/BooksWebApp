@@ -59,7 +59,7 @@ deploy_to_pages:
   script:
     - mkdir -p public
     - cp -r dist/course-work/* public/
-    - cp public/index.html public/404.html
+    - cp src/index.html public/404.html
   artifacts:
     paths:
       - public
