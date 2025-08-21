@@ -17,7 +17,7 @@ module.exports = function (config) {
       }
     },
 
-    browsers: ['ChromeHeadlessCI'], 
+    browsers: ['ChromeHeadless'], 
     
     client: {
       jasmine: {
