@@ -74,7 +74,7 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "bundles"
+              "outputHashing": "none"
             },
             "development": {
               "optimization": false,
