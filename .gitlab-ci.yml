@@ -57,12 +57,13 @@ build_production:
 deploy_to_pages:
   stage: deploy
   script:
-    - mkdir .pages
-    - cp -r dist/course-work/browser/* .pages/
-    - cp dist/course-work/browser/index.html .pages/index.html
-    - cp dist/course-work/browser/index.html .pages/404.html
+    - mkdir -p .pages
+    - cp -r dist/course-work/* .pages/
+    - cp dist/course-work/index.html .pages/index.html
+    - cp dist/course-work/index.html .pages/404.html
   artifacts:
     paths:
       - .pages
-  pages: true
- 
+  pages:
+    stage: deploy
+    script: []
