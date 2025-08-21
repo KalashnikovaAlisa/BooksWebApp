@@ -14,7 +14,6 @@ cache:
 
 variables:
   NODE_VERSION: "22.0.0"
-  CHROME_BIN: "/usr/bin/chromium"
   PUPPETEER_SKIP_DOWNLOAD: "true"
 
 install_dependencies:
@@ -39,7 +38,6 @@ unit_tests:
   stage: test
   script:
     - apt-get update && apt-get install -y chromium || apt-get install -y chromium-browser
-    - which chromium || which chromium-browser
     - export CHROME_BIN=$(which chromium || which chromium-browser)
     - node -v
     - npm --version
