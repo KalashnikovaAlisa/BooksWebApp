@@ -10,14 +10,14 @@ module.exports = function (config) {
       require('@angular-devkit/build-angular/plugins/karma')
     ],
     
-    browsers: ['ChromeHeadlessCI'], 
-    
     customLaunchers: {
       ChromeHeadlessCI: {
         base: 'ChromeHeadless',
         flags: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
       }
     },
+
+    browsers: ['ChromeHeadlessCI'], 
     
     client: {
       jasmine: {
