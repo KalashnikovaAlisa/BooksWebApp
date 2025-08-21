@@ -13,7 +13,7 @@ cache:
     - .npm/
 
 variables:
-  NODE_VERSION: "18.17.0"
+  NODE_VERSION: "22.0.0"
 
 install_dependencies:
   stage: install
@@ -35,10 +35,11 @@ lint:
 
 unit_tests:
   stage: test
-  image: node:18.17.0-bullseye
   script:
     - apt-get update && apt-get install -y chromium
     - export CHROME_BIN=/usr/bin/chromium
+    - node -v          
+    - npm --version    
     - npm run test:ci
   dependencies:
     - install_dependencies
